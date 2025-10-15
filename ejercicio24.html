@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Resaltar Hipervínculos con jQuery</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<style>
+  /* Estilo para los enlaces resaltados */
+  .resaltado {
+    background-color: yellow;
+    font-weight: bold;
+    color: black;
+    padding: 2px 4px;
+    border-radius: 3px;
+  }
+  
+  body {
+    font-family: sans-serif;
+  }
+
+  li {
+    margin-bottom: 8px; /* Espaciado entre elementos de la lista */
+  }
+</style>
+</head>
+<body>
+
+<h2>Problema</h2>
+<p>Una página tiene una lista de hipervínculos. Resaltar todos los subdominios .ar. Utilizar el método indexOf de la clase String para verificar si una cadena se encuentra en otra.</p>
+
+<hr>
+
+<h3>Lista de Enlaces</h3>
+<ul>
+  <li><a href="https://www.google.com.ar">Google Argentina</a></li>
+  <li><a href="https://www.youtube.com">YouTube</a></li>
+  <li><a href="https://www.mercadolibre.com.ar/ofertas">Mercado Libre Argentina</a></li>
+  <li><a href="https://github.com">GitHub</a></li>
+  <li><a href="https://www.educ.ar/">Portal Educ.ar</a></li>
+  <li><a href="https://es.wikipedia.org/wiki/Argentina">Artículo sobre Argentina en Wikipedia</a></li>
+  <li><a href="https://www.gob.ar">Sitio del Gobierno de Argentina</a></li>
+</ul>
+
+<script>
+// Se ejecuta cuando el documento HTML ha sido completamente cargado.
+$(document).ready(function(){
+  
+  // Seleccionamos todos los elementos <a> (hipervínculos) de la página
+  // y recorremos cada uno de ellos con el método .each().
+  $('a').each(function(){
+    
+    // Para cada enlace, obtenemos el valor de su atributo 'href'.
+    let url = $(this).attr('href');
+    
+    // Usamos el método indexOf() para buscar la subcadena '.ar' dentro de la URL.
+    // indexOf() devuelve la posición donde encuentra la cadena, o -1 si no la encuentra.
+    // Si el resultado es distinto de -1, significa que '.ar' está presente en la URL.
+    if (url.indexOf('.ar') != -1) {
+      
+      // Si se cumple la condición, le añadimos la clase CSS 'resaltado' al enlace actual.
+      // $(this) dentro de la función .each() se refiere al elemento <a> que se está procesando.
+      $(this).addClass('resaltado');
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>

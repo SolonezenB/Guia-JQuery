@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mostrar contenido HTML</title>
+
+
+    <!-- Incluimos jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    <script>
+        $(document).ready(function() {
+            // Botón para mostrar el contenido del head
+            $("#btnHead").click(function() {
+                alert($("head").html());
+            });
+
+
+            // Botón para mostrar el contenido del body
+            $("#btnBody").click(function() {
+                alert($("body").html());
+            });
+        });
+    </script>
+</head>
+
+
+<body>
+    <h1>Ejemplo jQuery: Mostrar contenido HTML</h1>
+    <p>Este es un ejemplo simple para ver el contenido del HEAD y BODY de la página.</p>
+
+
+    <button id="btnHead">Mostrar contenido del HEAD</button>
+    <button id="btnBody">Mostrar contenido del BODY</button>
+</body>
+</html>

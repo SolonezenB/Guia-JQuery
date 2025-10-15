@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Validación de Campo de Texto con jQuery</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+
+<h2>Problema</h2>
+<p>Confeccionar un formulario que contenga un text. Si al perder el foco su contenido es una cadena vacía mostrar mediante un alert tal situación.</p>
+
+<hr>
+
+<form>
+  <label for="nombre">Ingrese su nombre:</label>
+  <input type="text" id="campoTexto">
+</form>
+
+<script>
+// Se ejecuta cuando el documento HTML ha sido completamente cargado.
+$(document).ready(function(){
+  
+  // Seleccionamos el campo de texto por su id y le asociamos el evento 'blur'.
+  // 'blur' se dispara cuando el elemento pierde el foco.
+  $('#campoTexto').blur(function(){
+    
+    // Obtenemos el valor actual del campo de texto.
+    let cadena = $(this).val();
+    
+    // Verificamos si la longitud de la cadena es 0 (es decir, si está vacío).
+    if (cadena.length == 0) {
+      // Si está vacío, mostramos la alerta.
+      alert("No ingresó datos");
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>

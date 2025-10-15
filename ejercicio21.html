@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Efectos de Animación con jQuery</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<style>
+  /* Estilos para que los bloques sean más visibles */
+  #bloqueVisible, #bloqueOculto {
+    padding: 20px;
+    border: 2px solid #007BFF;
+    background-color: #f0f8ff;
+    cursor: pointer; /* Cambia el cursor para indicar que es clickeable */
+    width: 400px;
+    margin-bottom: 10px;
+  }
+
+  #bloqueOculto {
+    border-color: #28a745;
+    background-color: #f0fff4;
+    /* Por defecto, este bloque estará oculto */
+    display: none; 
+  }
+</style>
+</head>
+<body>
+
+<h2>Problema</h2>
+<p>Confeccionar una página que contenga un div con un conjunto de párrafos. Cuando se presione con el mouse dentro del div ocultarlo por decoloración y cuando esté completamente oculto hacer que aparezca lentamente otro bloque.</p>
+
+<hr>
+
+<div id="bloqueVisible">
+  <h3>Haz clic aquí para ocultarme</h3>
+  <p>Este es el primer párrafo dentro del div inicial.</p>
+  <p>Este es el segundo párrafo. Todo este bloque desaparecerá.</p>
+  <p>Y este es el tercer y último párrafo de este bloque.</p>
+</div>
+
+<div id="bloqueOculto">
+  <h3>¡Sorpresa!</h3>
+  <p>Este es el nuevo bloque que ha aparecido lentamente.</p>
+</div>
+
+<script>
+// Se ejecuta cuando el documento HTML ha sido completamente cargado.
+$(document).ready(function(){
+  
+  // Seleccionamos el div visible por su id y le asociamos el evento 'click'.
+  $('#bloqueVisible').click(function(){
+    
+    // Ocultamos el div clickeado con el efecto fadeOut.
+    // La duración 'slow' hace que la transición sea lenta.
+    // El segundo argumento es una función de 'callback'.
+    // Esta función se ejecutará únicamente cuando la animación fadeOut haya terminado.
+    $(this).fadeOut('slow', function(){
+      
+      // Una vez que el primer bloque está oculto,
+      // seleccionamos el segundo bloque y lo mostramos lentamente con fadeIn.
+      $('#bloqueOculto').fadeIn('slow');
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>

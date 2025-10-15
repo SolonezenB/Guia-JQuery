@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Botones con cambio de color</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    button {
+      background-color: lightgray;
+      border: none;
+      padding: 15px 30px;
+      margin: 15px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Cambio de color al presionar</h2>
+
+  <button id="btn1">Botón 1</button>
+  <button id="btn2">Botón 2</button>
+
+  <script>
+    $(document).ready(function() {
+      $("button").mousedown(function() {
+        $(this).css("background-color", "lightblue");
+      });
+
+      $("button").mouseup(function() {
+        $(this).css("background-color", "lightgray");
+      });
+    });
+  </script>
+
+</body>
+</html>

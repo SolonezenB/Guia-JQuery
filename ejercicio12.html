@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabla interactiva con jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin: 20px auto;
+    }
+
+    td {
+      width: 100px;
+      height: 100px;
+      border: 2px solid black;
+      text-align: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Ejemplo: Tabla que cambia de color con jQuery</h2>
+
+  <table>
+    <tr>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>4</td>
+    </tr>
+  </table>
+
+  <script>
+    $(document).ready(function() {
+      $("td").hover(
+        function() {
+          // Cuando entra el mouse: cambia a un color aleatorio
+          const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+          $(this).css("background-color", randomColor);
+        },
+        function() {
+          // Al salir, no se cambia nada (se mantiene el color)
+        }
+      );
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ocultar palabras con strong</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: system-ui, Segoe UI, Roboto;
+      padding: 20px;
+    }
+
+    strong {
+      color: #d32f2f;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Ejemplo: Ocultar palabras con &lt;strong&gt;</h2>
+  <p>
+    Hoy es un <strong>hermoso</strong> día para aprender <strong>jQuery</strong> y mejorar nuestras <strong>habilidades</strong> en desarrollo web.
+  </p>
+
+  <script>
+    $(document).ready(function() {
+      $("strong").click(function() {
+        $(this).fadeOut(400); // Oculta con un efecto suave
+      });
+    });
+  </script>
+
+</body>
+</html>

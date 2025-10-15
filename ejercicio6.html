@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Noticias con cambio de tamaño de fuente</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: system-ui, Segoe UI, Roboto;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #1565c0;
+      margin-bottom: 5px;
+    }
+
+    /* Estilos base para las descripciones */
+    .noticia1, .noticia2, .noticia3 {
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 60%;
+      margin-bottom: 15px;
+      border-radius: 6px;
+    }
+
+    .noticia1 { background-color: #e3f2fd; }
+    .noticia2 { background-color: #f1f8e9; }
+    .noticia3 { background-color: #fff8e1; }
+
+    .botones {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Noticias del Día</h1>
+
+  <h2>Noticia 1</h2>
+  <div class="noticia1">El clima mejora en el norte del país luego de varios días de lluvias intensas.</div>
+
+  <h2>Noticia 2</h2>
+  <div class="noticia2">El equipo local logra una importante victoria y se acerca a los primeros puestos.</div>
+
+  <h2>Noticia 3</h2>
+  <div class="noticia3">Se inaugura un nuevo parque ecológico con actividades recreativas y culturales.</div>
+
+  <div class="botones">
+    <button id="btn1">Cambiar tamaño Noticia 1</button>
+    <button id="btn2">Cambiar tamaño Noticia 2</button>
+    <button id="btn3">Cambiar tamaño Noticia 3</button>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      // Botón 1
+      $("#btn1").click(function() {
+        let clase = $(".noticia1").attr("class");
+        alert("La clase es: " + clase);
+        $(".noticia1").css("font-size", "20px");
+      });
+
+      // Botón 2
+      $("#btn2").click(function() {
+        let clase = $(".noticia2").attr("class");
+        alert("La clase es: " + clase);
+        $(".noticia2").css("font-size", "22px");
+      });
+
+      // Botón 3
+      $("#btn3").click(function() {
+        let clase = $(".noticia3").attr("class");
+        alert("La clase es: " + clase);
+        $(".noticia3").css("font-size", "24px");
+      });
+    });
+  </script>
+
+</body>
+</html>

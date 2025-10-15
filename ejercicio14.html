@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Coordenadas del mouse en un div</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+
+    #area {
+      width: 200px;
+      height: 200px;
+      border: 3px solid green;
+      margin: 20px auto;
+      background-color: #f0f0f0;
+    }
+
+    #info {
+      font-size: 18px;
+      margin-top: 15px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Coordenadas del mouse</h2>
+  <div id="area"></div>
+  <p id="info">Colocá el mouse dentro del cuadro.</p>
+
+  <script>
+    $(document).ready(function() {
+      $("#area").mousemove(function(event) {
+        var x = event.offsetX;
+        var y = event.offsetY;
+        $("#info").text("Coordenadas dentro del div → X: " + x + " | Y: " + y);
+      });
+
+      $("#area").mouseleave(function() {
+        $("#info").text("El mouse está fuera del div.");
+      });
+    });
+  </script>
+
+</body>
+</html>

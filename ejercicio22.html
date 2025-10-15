@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Animación de Opacidad con jQuery</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<style>
+  /* Estilos para que los bloques sean más visibles */
+  #bloqueVisible, #bloqueOculto {
+    padding: 20px;
+    border: 2px solid #dc3545;
+    background-color: #fff0f1;
+    cursor: pointer; /* Cambia el cursor para indicar que es clickeable */
+    width: 400px;
+    margin-bottom: 10px;
+  }
+
+  #bloqueOculto {
+    border-color: #17a2b8;
+    background-color: #f0faff;
+    /* Por defecto, este bloque estará oculto */
+    display: none; 
+  }
+</style>
+</head>
+<body>
+
+<h2>Problema</h2>
+<p>Confeccionar una página que contenga un div con un conjunto de párrafos. Cuando se presione con el mouse dentro del div reducir su opacidad a 0.20 y cuando esté completamente oculto hacer que aparezca lentamente otro bloque.</p>
+
+<hr>
+
+<div id="bloqueVisible">
+  <h3>Haz clic aquí</h3>
+  <p>Al presionar este bloque, su opacidad se reducirá al 20%.</p>
+  <p>Este es el segundo párrafo. Todo este bloque se volverá traslúcido.</p>
+</div>
+
+<div id="bloqueOculto">
+  <h3>¡Nuevo bloque!</h3>
+  <p>Este bloque apareció después de que la animación del primero terminara.</p>
+</div>
+
+<script>
+// Se ejecuta cuando el documento HTML ha sido completamente cargado.
+$(document).ready(function(){
+  
+  // Seleccionamos el div visible por su id y le asociamos el evento 'click'.
+  $('#bloqueVisible').click(function(){
+    
+    // El método .fadeTo() anima la opacidad de un elemento a un valor específico.
+    // Argumento 1: La duración de la animación ('slow').
+    // Argumento 2: El valor de opacidad final (0.20).
+    // Argumento 3: Una función de 'callback' que se ejecuta cuando la animación termina.
+    $(this).fadeTo('slow', 0.20, function(){
+      
+      // Este código se ejecuta DESPUÉS de que la opacidad del primer bloque llega a 0.20.
+      // Seleccionamos el segundo bloque y lo mostramos lentamente con fadeIn.
+      $('#bloqueOculto').fadeIn('slow');
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>
